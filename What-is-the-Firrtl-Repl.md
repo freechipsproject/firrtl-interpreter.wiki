@@ -41,4 +41,4 @@ The ```optionsManager``` knows how to parse command line arguments in order to s
 ```
 prompt> sbt 'run-main mypackage.Add3'
 ```
-This will place you in the repl
+This will place you in the repl.  Type ```help``` and see what you can do.

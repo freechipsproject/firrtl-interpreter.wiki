@@ -15,6 +15,8 @@ Use ```./frepl.sh --firrtl-source-file myfirrtlfile.fir``` to launch a repl load
 The direct command line example is not usually the best way to launch the repl.  It only works if you have a firrtl file. More often the user has a Chisel circuit contained in a .scala file. The following will show how to launch the repl in code.
 For example if I have some simple circuit in a file like Add3.scala
 ```scala
+package mypackage
+
 import chisel3._
 class Add3 extends Module {
   val io = IO(new Bundle {
@@ -24,4 +26,19 @@ class Add3 extends Module {
   io.out := io.in +% 3.U
 }
 ```
-It needs a callable main, so add one as follows.  Insert into the Add
+It needs a callable main, so add one as follows.  Insert into Add3.scala something like this.
+```scala
+object Add3 {
+  def main(args: Array[String]) {
+    val optionsManager = new iotestesrs.ReplOptionsManager
+    if(optionsManager.parse(args)) {
+      iotesters.Driver.executeFirrtlRepl(() => new RealGCD2, optionsManager)
+    }
+  }
+}
+```
+The ```optionsManager``` knows how to parse command line arguments in order to set the various options that the repl, chisel and firrtl need.  To run the repl now, just execute from the command line
+```
+prompt> sbt 'run-main mypackage.Add3'
+```
+This will place you in the repl

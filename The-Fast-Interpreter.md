@@ -21,4 +21,4 @@ I do think the cycles and MHz are not a great way of evaluating this, because wh
 | Jasmin | 741548392 | 9.47 | 78.3 |
 
 These preliminary results were pulled from discussions in PR #90.
-
+[BitTable](BitTable)

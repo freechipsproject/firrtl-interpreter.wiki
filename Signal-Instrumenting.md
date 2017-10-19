@@ -1,4 +1,6 @@
 # Signal Instrumenting
+>This is an experimental feature, on the instrumenting-sizes branch.
+
 You have created a chisel circuit and you tried to figure out the right sizes for everything.
 Did you get it right.
 This feature provides a tool for figuring that out.
@@ -22,4 +24,18 @@ When launching your test harness, using the Chisel-testers Driver (or subclasses
   -fippms, --fint-pretty-print-monitor-stats
                            columnizes bit usage monitor reports
 ```
-This is an experimental feature, on the instrumenting-sizes branch.
+
+For example if you are running at test like this
+```scala
+  iotesters.Driver.execute(Array.empty, () => new MyCircuit) { dut =>
+    new MyCircuitTester(dut)
+  }
+```
+Change it like this to put the instrumentation in the file **signal-data.csv** keeping 16 bins of histogram data for all non-temporary signals.
+```scala
+  val myArgs = Array("-fimbu", "-fimof", "signal-data.csv", "-fimhb", "16")
+  iotesters.Driver.execute(myArgs, () => new MyCircuit) { dut =>
+    new MyCircuitTester(dut)
+  }
+```
+T

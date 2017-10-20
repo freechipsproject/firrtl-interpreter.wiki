@@ -1,4 +1,3 @@
-# Signal Instrumenting
 >This is an experimental feature, on the instrumenting-sizes branch.
 
 You have created a chisel circuit and you tried to figure out the right sizes for everything.

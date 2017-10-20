@@ -6,6 +6,7 @@ This feature provides a tool for figuring that out.
 When enabled, for every signal that is computed, the interpreter keeps the following information.
 * The minimum value seen for the signal.
 * The maximum value seen for the signal.
+* The mean and standard deviation of the signal.
 * A histogram with configurable number of bins, that records how the many times values appear with each bin.
 These values are printed out in a convenient CSV format.
 

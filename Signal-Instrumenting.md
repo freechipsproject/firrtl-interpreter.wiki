@@ -33,9 +33,42 @@ For example if you are running at test like this
 ```
 Change it like this to put the instrumentation in the file **signal-data.csv** keeping 16 bins of histogram data for all non-temporary signals.
 ```scala
-  val myArgs = Array("-fimbu", "-fimof", "signal-data.csv", "-fimhb", "16")
+  val myArgs = Array("-fimbu", "-fimof", "signals.csv", "-fimhb", "16")
   iotesters.Driver.execute(myArgs, () => new MyCircuit) { dut =>
     new MyCircuitTester(dut)
   }
 ```
-T
+When you run this program one of the messages you will get.
+```
+Bit Monitor report written to file /Volumes/UCB-BAR/chisel-testers/test_run_dir/examples.InstrumentingSpec756061723/InstrumentMe.signals.csv 
+```
+You will get something like this.
+```
+key,type,n,min,max,mean,stddev,bin0,bin1,bin2,bin3,bin4,bin5,bin6,bin7,bin8,bin9,bin10,bin11,bin12,bin13,bin14,bin15
+io_sIn,sin<8>,256,-128,127,-0.5,0.2886729321699181,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+io_sOut,sin<8>,512,-128,127,-0.5,0.14433646608495904,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+io_sOutLower,sin<8>,519,-63,63,0.5260115606936394,0.07041993071346696,0,0,0,0,60,64,64,64,68,64,71,64,0,0,0,0
+io_sOutUpper,sin<8>,519,-128,112,-6.381502890173411,0.14364841249000246,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,39
+io_uIn,uint<8>,256,0,255,127.5,0.2886729321699181,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+io_uOut,uint<8>,512,0,255,127.5,0.14433646608495904,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+io_uOutLower,uint<8>,519,0,127,63.14258188824666,0.07095635841915023,64,64,71,64,64,64,64,64,0,0,0,0,0,0,0,0
+io_uOutUpper,uint<8>,519,128,255,191.1425818882468,0.07095635841915027,0,0,0,0,0,0,0,0,64,64,71,64,64,64,64,64
+reset,uint<1>,2,0,1,0.5,0.25,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+```
+Add the pretty print flag with ```val myArgs = Array("-fimbu", "-fimof", "signals.csv", "-fimhb", "16", "-fippms")
+To get a more human readable form
+```
+key,              type,       n,     min,             max,            mean,          stddev,    bin0,    bin1,    bin2,    bin3,    bin4,    bin5,    bin6,    bin7,    bin8,    bin9,   bin10,   bin11,   bin12,   bin13,   bin14,   bin15
+io_sIn          sin<8>,     256,    -128,             127,        -0.50000,         0.28867,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16
+io_sOut         sin<8>,     512,    -128,             127,        -0.50000,         0.14434,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32
+io_sOutLower    sin<8>,     519,     -63,              63,        -0.39114,         0.07018,       0,       0,       0,       0,      60,      64,      71,      64,      68,      64,      64,      64,       0,       0,       0,       0
+io_sOutUpper    sin<8>,     519,    -128,             112,        -7.24470,         0.14170,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      39,      32,      32,      32,      32
+io_uIn         uint<8>,     256,       0,             255,       127.50000,         0.28867,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16,      16
+io_uOut        uint<8>,     512,       0,             255,       127.50000,         0.14434,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32,      32
+io_uOutLower   uint<8>,     519,       0,             127,        63.46628,         0.07071,      64,      64,      64,      71,      64,      64,      64,      64,       0,       0,       0,       0,       0,       0,       0,       0
+io_uOutUpper   uint<8>,     519,     128,             255,       191.46628,         0.07071,       0,       0,       0,       0,       0,       0,       0,       0,      64,      64,      64,      71,      64,      64,      64,      64
+reset          uint<1>,       2,       0,               1,         0.50000,         0.25000,       1,       1,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0,       0
+```
+
+
+

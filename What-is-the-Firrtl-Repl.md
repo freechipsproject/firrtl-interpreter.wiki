@@ -6,6 +6,8 @@ Essentially the repl allows a user to load a firrtl circuit, poke values into it
 
 For small to medium circuits it is very convenient way to debug a circuit that is not behaving as desired.
 
+>For a in-depth tutorial check out: [Chisel3 Debugging-with-the-Interpreter-REPL](https://github.com/freechipsproject/chisel3/wiki/Debugging-with-the-Interpreter-REPL-1)
+
 ## How to start it up. There are two main ways to start the firrtl-repl
 ### From the command line using ```./frepl.sh```
 Use ```./frepl.sh --help``` to see all the command line options supported

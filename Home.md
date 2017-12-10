@@ -5,3 +5,4 @@ Welcome to the **Firrtl-Interpreter** wiki!
  - [Behavior of the Interpreter](Behavior-of-the-interpreter)
  - [Instrumenting sizes](Signal-Instrumenting)
  - [Interpreter 2.0, The Fast Interpreter](The-Fast-Interpreter)
+ - [How it works](How-It-Works)

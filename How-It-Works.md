@@ -5,7 +5,7 @@
 ## Simulation preparation
 * Symbol Table
 * Dependency graph
-* Data Store
+* [Data Store](Data-Store)
 * Expression compilation
 * Scheduler creation
 ## Execution

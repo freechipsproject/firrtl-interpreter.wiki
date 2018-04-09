@@ -12,7 +12,7 @@ I do think the cycles and MHz are not a great way of evaluating this, because wh
 
 | Method | Cycles | Run Time | MHz |
 | --- | --- | --- | --- |
-| Interpeter   | 3861276 |  255.034728  |   0.015 |
+| Interpeter   | 3861276 |  255.034728  |   0.051 |
 | Verilator    |  3861276 |  50.425607 |   0.077 |
 | Fast BigInt        | 33179980 | 13.461831 | 2.465 |
 | Fast Int | 33179980 | 5.544332 | 5.984 |
